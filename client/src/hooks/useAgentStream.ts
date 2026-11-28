@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import type { AgentEvent, AgentId } from '../types/agent';
+import { isStaticPagesMode, runStaticAgent } from '../utils/staticDemoEngine';
 
 let activeTelemetryContext = {
   userName: 'Ananya Sharma',
@@ -52,6 +53,28 @@ export function useAgentStream<TResult>(agentId: AgentId): AgentStreamState<TRes
       let finalResult: TResult | null = null;
 
       try {
+        if (isStaticPagesMode()) {
+          const staticRes = await runStaticAgent(
+            agentId,
+            payload,
+            {
+              file: options?.file,
+              userName: activeTelemetryContext.userName,
+              applicationContext: activeTelemetryContext.applicationContext,
+            },
+            (evt) => {
+              const typedEvt = evt as AgentEvent<TResult>;
+              setEvents((prev) => [...prev, typedEvt]);
+              if (typedEvt.type === 'final' && typedEvt.result) {
+                finalResult = typedEvt.result;
+                setResult(typedEvt.result);
+                if (typedEvt.mode) setMode(typedEvt.mode);
+              }
+            }
+          );
+          return (finalResult ?? staticRes) as TResult;
+        }
+
         const telemetryHeaders = {
           'x-user-name': activeTelemetryContext.userName,
           'x-app-context': activeTelemetryContext.applicationContext,

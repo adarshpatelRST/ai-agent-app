@@ -49,6 +49,22 @@ A calm, executive-grade single-page application demonstrating **5 autonomous AI 
 
 ---
 
+## Hosting on GitHub Pages (Static Demo)
+
+A GitHub Actions workflow is included at `.github/workflows/deploy-pages.yml` and Vite is configured with `base: './'`. When hosted without the Node backend (such as on GitHub Pages), the frontend automatically activates `staticDemoEngine` in the browser so all 4 journeys, uploaded-file inspection, and the Admin Console in-memory audit trail work interactively:
+
+1. Push to GitHub (`master` or `main`):
+   ```bash
+   git add .
+   git commit -m "Deploy AgentHub to GitHub Pages"
+   git push origin master
+   ```
+2. On GitHub, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+3. Wait ~1 minute for the **Deploy AgentHub to GitHub Pages** workflow to finish — your live demo URL will be:
+   `https://adarshpatelrst.github.io/ai-agent-app/`
+
+---
+
 ## API Endpoints
 
 - `GET /api/health` — Returns API status, configured Gemini model, and registered agent metadata.

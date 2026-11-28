@@ -4,6 +4,7 @@ import { Play, CheckCircle2, RotateCcw, Wrench } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import type { MachineLifecycleResult } from '../types/agent';
 import { useAgentStream } from '../hooks/useAgentStream';
+import { fetchAgentSample } from '../utils/staticDemoEngine';
 import { AgentTrace } from './AgentTrace';
 import { BusinessImpactStrip } from './BusinessImpactStrip';
 import { ResultSkeleton } from './ResultSkeleton';
@@ -28,12 +29,11 @@ export function ManufacturingLifecycleJourney({ demoMode }: { demoMode: boolean 
   const [workOrderNote, setWorkOrderNote] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('/api/agents/machine-lifecycle/sample')
-      .then((r) => r.json())
-      .then((data: { sample: { machines: MachineSample[] } }) => {
-        setMachines(data.sample.machines);
+    fetchAgentSample<{ machines: MachineSample[] }>('machine-lifecycle')
+      .then((sample) => {
+        setMachines(sample.machines);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const activeMachine = machines.find((m) => m.machineId === selectedMachineId) ?? machines[0];
@@ -90,13 +90,12 @@ export function ManufacturingLifecycleJourney({ demoMode }: { demoMode: boolean 
               type="button"
               disabled={s.id > step && !(s.id === 3 && result)}
               onClick={() => (s.id <= step || (s.id === 3 && result)) && setStep(s.id as 1 | 2 | 3)}
-              className={`rounded-2xl border p-3.5 text-left transition ${
-                active
+              className={`rounded-2xl border p-3.5 text-left transition ${active
                   ? 'border-[#6BA8A0] bg-white shadow-xs'
                   : done
                     ? 'border-[#7FC8A9]/50 bg-[#7FC8A9]/10'
                     : 'border-[#E7EEF2] bg-white/50 opacity-60'
-              }`}
+                }`}
             >
               <div className="flex items-center justify-between text-[11px] font-semibold text-[#4A857D]">
                 <span>STEP 0{s.id}</span>
@@ -121,9 +120,8 @@ export function ManufacturingLifecycleJourney({ demoMode }: { demoMode: boolean 
                   key={m.machineId}
                   type="button"
                   onClick={() => setSelectedMachineId(m.machineId)}
-                  className={`rounded-2xl border p-4 text-left transition ${
-                    active ? 'border-[#6BA8A0] bg-[#6BA8A0]/10' : 'border-[#E7EEF2] bg-white hover:bg-[#F7FAFB]'
-                  }`}
+                  className={`rounded-2xl border p-4 text-left transition ${active ? 'border-[#6BA8A0] bg-[#6BA8A0]/10' : 'border-[#E7EEF2] bg-white hover:bg-[#F7FAFB]'
+                    }`}
                 >
                   <div className="flex items-center justify-between text-xs font-semibold text-[#2D3B45]">
                     <span>{m.machineId}</span>
@@ -169,13 +167,12 @@ export function ManufacturingLifecycleJourney({ demoMode }: { demoMode: boolean 
                   <div className="space-y-2 flex-1 min-w-[240px]">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
-                          result.status === 'Healthy'
+                        className={`rounded-full px-3 py-0.5 text-xs font-semibold ${result.status === 'Healthy'
                             ? 'bg-[#7FC8A9]/22 text-[#2E6B52]'
                             : result.status === 'Watch'
                               ? 'bg-[#F0CB84]/28 text-[#7D5817]'
                               : 'bg-[#E89A9A]/22 text-[#8B3A3A]'
-                        }`}
+                          }`}
                       >
                         {result.status}
                       </span>

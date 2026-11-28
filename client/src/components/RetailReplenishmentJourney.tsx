@@ -4,6 +4,7 @@ import { Play, Copy, Check, Send, CheckCircle2, RotateCcw, Boxes } from 'lucide-
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import type { InventoryResult } from '../types/agent';
 import { useAgentStream } from '../hooks/useAgentStream';
+import { fetchAgentSample } from '../utils/staticDemoEngine';
 import { AgentTrace } from './AgentTrace';
 import { BusinessImpactStrip } from './BusinessImpactStrip';
 import { ResultSkeleton } from './ResultSkeleton';
@@ -34,11 +35,10 @@ export function RetailReplenishmentJourney({ demoMode }: { demoMode: boolean }) 
   const [dispatched, setDispatched] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    fetch('/api/agents/inventory-reminder/sample')
-      .then((r) => r.json())
-      .then((data: { sample: { warehouses: string[]; items: InventorySampleItem[] } }) => {
-        setWarehouses(data.sample.warehouses);
-        setItems(data.sample.items);
+    fetchAgentSample<{ warehouses: string[]; items: InventorySampleItem[] }>('inventory-reminder')
+      .then((sample) => {
+        setWarehouses(sample.warehouses);
+        setItems(sample.items);
       })
       .catch(() => {});
   }, []);

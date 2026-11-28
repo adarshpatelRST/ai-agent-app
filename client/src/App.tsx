@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { SessionContext } from './types/audit';
 import { setActiveTelemetrySession } from './hooks/useAgentStream';
+import { isStaticPagesMode, setStaticPagesMode } from './utils/staticDemoEngine';
 import { LandingView, type JourneyViewId } from './components/LandingView';
 import { LoginView } from './components/LoginView';
 import { AdminDashboard } from './components/AdminDashboard';
@@ -76,12 +77,20 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/health')
-      .then((r) => r.json())
-      .then((data: HealthInfo) => {
+      .then(async (r) => {
+        const ct = r.headers.get('content-type') ?? '';
+        if (!r.ok || !ct.includes('application/json')) {
+          throw new Error('Static host');
+        }
+        return (await r.json()) as HealthInfo;
+      })
+      .then((data) => {
+        setStaticPagesMode(false);
         setHealth(data);
         setDemoMode(!data.hasApiKey ? true : data.defaultDemoMode);
       })
       .catch(() => {
+        setStaticPagesMode(true);
         setDemoMode(true);
       });
   }, []);
@@ -265,35 +274,41 @@ export default function App() {
 
           <div className="flex items-center gap-3">
             {session.role === 'user' && (
-              <div
-                role="group"
-                aria-label="Execution mode"
-                className="inline-flex rounded-xl border border-[#E7EEF2] bg-[#F7FAFB] p-0.5 text-xs font-medium"
-              >
-                <button
-                  type="button"
-                  onClick={() => setDemoMode(true)}
-                  className={`rounded-lg px-3 py-1 transition ${
-                    demoMode
-                      ? 'bg-white text-[#2D3B45] shadow-xs'
-                      : 'text-[#6B7C88] hover:text-[#2D3B45]'
-                  }`}
+              isStaticPagesMode() ? (
+                <span className="rounded-xl border border-[#E7EEF2] bg-[#F7FAFB] px-3 py-1.5 text-xs font-medium text-[#3F6E9A]">
+                  Demo Mode (Static Host)
+                </span>
+              ) : (
+                <div
+                  role="group"
+                  aria-label="Execution mode"
+                  className="inline-flex rounded-xl border border-[#E7EEF2] bg-[#F7FAFB] p-0.5 text-xs font-medium"
                 >
-                  Demo Mode
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDemoMode(false)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 transition ${
-                    !demoMode
-                      ? 'bg-[#4A857D] text-white shadow-xs'
-                      : 'text-[#6B7C88] hover:text-[#2D3B45]'
-                  }`}
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${!demoMode ? 'bg-[#7FC8A9]' : 'bg-[#6BA8A0]'}`} />
-                  Live Gemini
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setDemoMode(true)}
+                    className={`rounded-lg px-3 py-1 transition ${
+                      demoMode
+                        ? 'bg-white text-[#2D3B45] shadow-xs'
+                        : 'text-[#6B7C88] hover:text-[#2D3B45]'
+                    }`}
+                  >
+                    Demo Mode
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDemoMode(false)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 transition ${
+                      !demoMode
+                        ? 'bg-[#4A857D] text-white shadow-xs'
+                        : 'text-[#6B7C88] hover:text-[#2D3B45]'
+                    }`}
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-full ${!demoMode ? 'bg-[#7FC8A9]' : 'bg-[#6BA8A0]'}`} />
+                    Live Gemini
+                  </button>
+                </div>
+              )
             )}
 
             <button

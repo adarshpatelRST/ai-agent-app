@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { RefreshCw, RotateCcw, Clock, Cpu, ShieldCheck, Wrench } from 'lucide-react';
 import type { AuditLogEntry, AuditStats } from '../types/audit';
+import {
+  getStaticAuditPayload,
+  isStaticPagesMode,
+  resetStaticAuditLogs,
+} from '../utils/staticDemoEngine';
 import { AgentIcon } from './AgentIcon';
 import { AgentTrace } from './AgentTrace';
 
@@ -14,8 +19,21 @@ export function AdminDashboard() {
   const loadLogs = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/admin/audit-logs');
-      const data = (await res.json()) as { logs: AuditLogEntry[]; stats: AuditStats };
+      let data: { logs: AuditLogEntry[]; stats: AuditStats } | null = null;
+      if (!isStaticPagesMode()) {
+        try {
+          const res = await fetch('/api/admin/audit-logs');
+          const ct = res.headers.get('content-type') ?? '';
+          if (res.ok && ct.includes('application/json')) {
+            data = (await res.json()) as { logs: AuditLogEntry[]; stats: AuditStats };
+          }
+        } catch {
+          // Fall back to browser in-memory audit store
+        }
+      }
+      if (!data) {
+        data = getStaticAuditPayload();
+      }
       setLogs(data.logs);
       setStats(data.stats);
       if (data.logs.length > 0 && (!selectedId || !data.logs.some((l) => l.id === selectedId))) {
@@ -31,7 +49,14 @@ export function AdminDashboard() {
   }, []);
 
   const handleReset = async () => {
-    await fetch('/api/admin/audit-logs', { method: 'DELETE' });
+    if (!isStaticPagesMode()) {
+      try {
+        await fetch('/api/admin/audit-logs', { method: 'DELETE' });
+      } catch {
+        // Ignore network errors in static host mode
+      }
+    }
+    resetStaticAuditLogs();
     setSelectedId(null);
     await loadLogs();
   };
@@ -141,9 +166,8 @@ export function AdminDashboard() {
                   key={entry.id}
                   type="button"
                   onClick={() => setSelectedId(entry.id)}
-                  className={`flex w-full flex-col gap-1.5 px-3 py-3.5 text-left transition rounded-xl ${
-                    isSelected ? 'bg-[#6BA8A0]/10' : 'hover:bg-[#F7FAFB]'
-                  }`}
+                  className={`flex w-full flex-col gap-1.5 px-3 py-3.5 text-left transition rounded-xl ${isSelected ? 'bg-[#6BA8A0]/10' : 'hover:bg-[#F7FAFB]'
+                    }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -156,11 +180,10 @@ export function AdminDashboard() {
 
                     <div className="flex items-center gap-2 text-[11px]">
                       <span
-                        className={`rounded-full px-2 py-0.5 font-medium ${
-                          entry.mode === 'live'
+                        className={`rounded-full px-2 py-0.5 font-medium ${entry.mode === 'live'
                             ? 'bg-[#7FC8A9]/22 text-[#2E6B52]'
                             : 'bg-[#8FB8DE]/22 text-[#3F6E9A]'
-                        }`}
+                          }`}
                       >
                         {entry.mode === 'live' ? 'Live Gemini' : 'Demo Mode'}
                       </span>
