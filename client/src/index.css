@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-start: #F8FAFB;
+  --color-bg-end: #F0F6F5;
+  --color-surface: rgba(255, 255, 255, 0.86);
+  --color-primary: #6BA8A0;
+  --color-primary-dark: #4A857D;
+  --color-secondary: #8FB8DE;
+  --color-accent: #F2C6A0;
+  --color-success: #7FC8A9;
+  --color-warning: #F0CB84;
+  --color-danger: #E89A9A;
+  --color-text-primary: #2D3B45;
+  --color-text-secondary: #6B7C88;
+  --color-border-hairline: #E7EEF2;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 6px 28px rgba(45, 59, 69, 0.04);
+  --shadow-soft-lg: 0 14px 36px rgba(107, 168, 160, 0.10);
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    color: #2D3B45;
+    background: linear-gradient(160deg, #F8FAFB 0%, #EFF6F5 100%);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #4A857D;
+    outline-offset: 2px;
+  }
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #E7EEF2;
+  box-shadow: 0 6px 28px rgba(45, 59, 69, 0.04);
+  border-radius: 1.25rem;
+}
+
+.soft-inset {
+  background-color: #F7FAFB;
+  border-radius: 0.875rem;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 124, 136, 0.22);
+  border-radius: 9999px;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .glass-card {
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: 1px solid #D5E2E8 !important;
+    break-inside: avoid;
+  }
+}

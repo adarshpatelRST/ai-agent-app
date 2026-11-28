@@ -1,0 +1,106 @@
+{
+  "historicalClaims": [
+    {
+      "claimId": "CLM-2026-4410",
+      "policyNumber": "POL-ENT-88412",
+      "incidentDate": "2026-09-12",
+      "hospitalOrVendor": "Apollo Specialty Hospital, Bengaluru",
+      "claimedAmountInr": 185000,
+      "category": "In-Patient Hospitalization"
+    },
+    {
+      "claimId": "CLM-2026-4982",
+      "policyNumber": "POL-ENT-77209",
+      "incidentDate": "2026-11-04",
+      "hospitalOrVendor": "Metro Care Clinic, Mumbai",
+      "claimedAmountInr": 342000,
+      "category": "Surgical Procedure"
+    }
+  ],
+  "samples": [
+    {
+      "id": "clean-approve",
+      "label": "Clean Corporate Medical Claim",
+      "badge": "Clean Approve",
+      "claim": {
+        "claimId": "CLM-2026-5104",
+        "policyNumber": "POL-ENT-90315",
+        "claimantName": "Rohan Kulkarni",
+        "incidentDate": "2026-11-12",
+        "submissionDate": "2026-11-16",
+        "category": "In-Patient Hospitalization",
+        "hospitalOrVendor": "Manipal Hospital, Whitefield",
+        "claimedAmountInr": 142000,
+        "supportingDocsSummary": "Itemized hospital bill (#MH-88921), discharge summary signed by Dr. S. Nair, pre-authorization approval code AUTH-7712, diagnostic lab reports attached."
+      },
+      "policy": {
+        "policyNumber": "POL-ENT-90315",
+        "holderName": "Rohan Kulkarni",
+        "status": "Active",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2026-12-31",
+        "coveredCategories": ["In-Patient Hospitalization", "Day-Care Surgery", "Diagnostic Follow-Up"],
+        "annualLimitInr": 500000,
+        "remainingLimitInr": 420000,
+        "perClaimSubLimitInr": 250000,
+        "deductibleInr": 5000
+      }
+    },
+    {
+      "id": "suspected-fraud",
+      "label": "Suspected Duplicate & Inflated Claim",
+      "badge": "Suspected Fraud",
+      "claim": {
+        "claimId": "CLM-2026-5119",
+        "policyNumber": "POL-ENT-77209",
+        "claimantName": "Vikram Sethi",
+        "incidentDate": "2026-11-04",
+        "submissionDate": "2026-11-22",
+        "category": "Surgical Procedure",
+        "hospitalOrVendor": "Metro Care Clinic, Mumbai",
+        "claimedAmountInr": 342000,
+        "supportingDocsSummary": "Photocopied summary bill without itemized pharmacy breakup; missing attending surgeon registration number; matches prior claim billing date and vendor."
+      },
+      "policy": {
+        "policyNumber": "POL-ENT-77209",
+        "holderName": "Vikram Sethi",
+        "status": "Active",
+        "effectiveFrom": "2026-03-01",
+        "effectiveTo": "2027-02-28",
+        "coveredCategories": ["In-Patient Hospitalization", "Surgical Procedure"],
+        "annualLimitInr": 400000,
+        "remainingLimitInr": 260000,
+        "perClaimSubLimitInr": 250000,
+        "deductibleInr": 10000
+      }
+    },
+    {
+      "id": "expired-policy",
+      "label": "Lapsed / Expired Policy Claim",
+      "badge": "Expired Policy",
+      "claim": {
+        "claimId": "CLM-2026-5140",
+        "policyNumber": "POL-ENT-61904",
+        "claimantName": "Ananya Iyer",
+        "incidentDate": "2026-11-15",
+        "submissionDate": "2026-11-19",
+        "category": "Diagnostic Follow-Up",
+        "hospitalOrVendor": "Fortis Diagnostics, Chennai",
+        "claimedAmountInr": 48000,
+        "supportingDocsSummary": "Valid lab invoice and physician referral submitted; however policy renewal payment was not completed prior to incident date."
+      },
+      "policy": {
+        "policyNumber": "POL-ENT-61904",
+        "holderName": "Ananya Iyer",
+        "status": "Expired",
+        "effectiveFrom": "2025-10-01",
+        "effectiveTo": "2026-09-30",
+        "coveredCategories": ["In-Patient Hospitalization", "Diagnostic Follow-Up"],
+        "annualLimitInr": 300000,
+        "remainingLimitInr": 300000,
+        "perClaimSubLimitInr": 100000,
+        "deductibleInr": 2500
+      }
+    }
+  ]
+}

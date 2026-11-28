@@ -1,0 +1,109 @@
+{
+  "samples": [
+    {
+      "id": "clean-kyc-invoice",
+      "label": "Clean Vendor KYC & GST Invoice",
+      "badge": "Clean",
+      "documentType": "Vendor GST Tax Invoice + KYC",
+      "expectedRegistry": {
+        "legalName": "Aarav Precision Components Pvt Ltd",
+        "panNumber": "AABCA4821K",
+        "gstin": "29AABCA4821K1Z5",
+        "dobOrIncDate": "2018-04-12",
+        "address": "Plot 42, Peenya Industrial Area Phase II, Bengaluru 560058",
+        "invoiceNumber": "APC/2026-27/0841",
+        "invoiceDate": "2026-11-18",
+        "totalAmountInr": 248500
+      },
+      "documentContent": {
+        "legalName": "Aarav Precision Components Pvt Ltd",
+        "panNumber": "AABCA4821K",
+        "gstin": "29AABCA4821K1Z5",
+        "dobOrIncDate": "2018-04-12",
+        "address": "Plot 42, Peenya Industrial Area Phase II, Bengaluru 560058",
+        "invoiceNumber": "APC/2026-27/0841",
+        "invoiceDate": "2026-11-18",
+        "subtotalInr": 210593,
+        "gstRatePct": 18,
+        "totalAmountInr": 248500,
+        "metadata": {
+          "producer": "Zoho Books Enterprise v4.2",
+          "fontConsistency": "uniform",
+          "dpi": 300,
+          "signaturePresent": true,
+          "editHistoryAnomalies": 0
+        }
+      }
+    },
+    {
+      "id": "mismatched-kyc",
+      "label": "Mismatched KYC Identity Record",
+      "badge": "Mismatched",
+      "documentType": "Executive Signatory KYC (PAN + Address Proof)",
+      "expectedRegistry": {
+        "legalName": "Meera Deshmukh",
+        "panNumber": "BCPMD7194R",
+        "gstin": "27BCPMD7194R1Z2",
+        "dobOrIncDate": "1986-09-14",
+        "address": "704 Emerald Towers, Baner Road, Pune 411045",
+        "invoiceNumber": "N/A",
+        "invoiceDate": "2026-11-10",
+        "totalAmountInr": 0
+      },
+      "documentContent": {
+        "legalName": "Meera R. Deshmukh",
+        "panNumber": "BCPMD7194R",
+        "gstin": "27BCPMD7194Q1Z2",
+        "dobOrIncDate": "1988-09-14",
+        "address": "112 Old Link Road, Andheri West, Mumbai 400053",
+        "invoiceNumber": "N/A",
+        "invoiceDate": "2026-11-10",
+        "subtotalInr": 0,
+        "gstRatePct": 0,
+        "totalAmountInr": 0,
+        "metadata": {
+          "producer": "DigiLocker Verified PDF",
+          "fontConsistency": "uniform",
+          "dpi": 300,
+          "signaturePresent": true,
+          "editHistoryAnomalies": 0
+        }
+      }
+    },
+    {
+      "id": "suspicious-invoice",
+      "label": "Suspicious Altered Supplier Invoice",
+      "badge": "Suspicious",
+      "documentType": "Supplier Capital Equipment Invoice",
+      "expectedRegistry": {
+        "legalName": "Kiran Industrial Automation LLP",
+        "panNumber": "AAKFK9032M",
+        "gstin": "29AAKFK9032M1Z8",
+        "dobOrIncDate": "2019-07-22",
+        "address": "Sector 18, Udyog Vihar, Gurugram 122015",
+        "invoiceNumber": "KIA/2026/1192",
+        "invoiceDate": "2026-11-20",
+        "totalAmountInr": 495000
+      },
+      "documentContent": {
+        "legalName": "Kiran Industrial Automation LLP",
+        "panNumber": "AAKFK9032Z",
+        "gstin": "99AAKFK9032M1Z8",
+        "dobOrIncDate": "2019-07-22",
+        "address": "Sector 18, Udyog Vihar, Gurugram 122015",
+        "invoiceNumber": "KIA/2026/1192",
+        "invoiceDate": "2027-02-30",
+        "subtotalInr": 420000,
+        "gstRatePct": 18,
+        "totalAmountInr": 645000,
+        "metadata": {
+          "producer": "Photoshop CC 2024 (Re-saved JPEG)",
+          "fontConsistency": "mixed_kerning_on_total",
+          "dpi": 96,
+          "signaturePresent": false,
+          "editHistoryAnomalies": 4
+        }
+      }
+    }
+  ]
+}

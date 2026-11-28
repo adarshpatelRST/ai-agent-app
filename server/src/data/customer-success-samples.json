@@ -1,0 +1,140 @@
+{
+  "knowledgeBase": [
+    {
+      "id": "KB-101",
+      "title": "SSO & SAML 2.0 Enterprise Configuration",
+      "tags": ["sso", "saml", "login", "okta", "azure", "auth"],
+      "content": "Enterprise plans include Okta, Azure AD, and Google Workspace SAML 2.0 SSO. Admins can upload IdP metadata XML under Settings -> Security -> Single Sign-On. Propagation takes under 2 minutes; fallback magic-link bypass can be enabled for break-glass admins."
+    },
+    {
+      "id": "KB-102",
+      "title": "API Rate Limits & Dedicated Throughput Quotas",
+      "tags": ["api", "rate limit", "429", "latency", "quota", "webhook"],
+      "content": "Growth plans allow 600 req/min; Enterprise plans include 3,000 req/min burst capacity with automatic exponential backoff headers. If a customer hits 429 errors during batch sync, Engineering can provision a dedicated ingestion queue within 4 business hours."
+    },
+    {
+      "id": "KB-103",
+      "title": "SLA Credits, Billing & Seat Expansion",
+      "tags": ["sla", "billing", "invoice", "discount", "credit", "seats", "renewal"],
+      "content": "Enterprise accounts carry a 99.95% monthly uptime SLA. Verified P1 outages exceeding 22 minutes qualify for automated 10% monthly service credits. Seat expansion mid-cycle is prorated daily, and annual co-terming is available via your Customer Success Manager."
+    },
+    {
+      "id": "KB-104",
+      "title": "Data Residency & SOC2 Type II Compliance",
+      "tags": ["security", "soc2", "gdpr", "residency", "india", "compliance"],
+      "content": "All customer payloads can be pinned to Mumbai (ap-south-1) or Frankfurt (eu-central-1) regions with AES-256 encryption at rest and TLS 1.3 in transit. SOC2 Type II and ISO 27001 reports are downloadable from the Trust Portal."
+    },
+    {
+      "id": "KB-105",
+      "title": "Claim Registration & Photo/Document Upload Guide",
+      "tags": ["claim", "register", "photo", "document", "upload", "kyc", "invoice", "policy"],
+      "content": "To register a claim, enter your Policy Number, Incident Date, Hospital or Vendor name, and Claimed Amount, then attach a clear photo or PDF of the itemized bill and discharge summary. Once submitted, Document Verification validates PAN/GST/dates for the Reviewer before routing to the Sales & Claims Desk."
+    },
+    {
+      "id": "KB-106",
+      "title": "Claim Approval Payouts & Rejection Appeals",
+      "tags": ["approved", "rejected", "rejection", "payout", "settlement", "appeal", "resubmit"],
+      "content": "Approved claims enter the weekly settlement batch and are credited via NEFT/RTGS within 2–3 business days after deductible adjustment. If a claim is rejected or held for missing itemized bills, expired coverage, or duplicate billing flags, claimants can upload corrected original invoices or request an appeal review through their Customer Success Manager."
+    },
+    {
+      "id": "KB-107",
+      "title": "Employee Onboarding: Day-1 IT, Laptop & Okta SSO Setup",
+      "tags": ["onboarding", "employee", "laptop", "sso", "okta", "it", "day 1", "joining", "email"],
+      "content": "New hires receive their corporate email and Okta SSO activation link 48 hours before joining. Sign in via Okta Verify to enroll MFA, access Slack/Workspace, and confirm your MacBook/Windows workstation shipping address under Onboarding -> IT Assets."
+    },
+    {
+      "id": "KB-108",
+      "title": "Employee Onboarding: KYC, PAN & Payroll Bank Setup",
+      "tags": ["onboarding", "kyc", "pan", "aadhaar", "bank", "payroll", "salary", "documents", "hr"],
+      "content": "Complete digital KYC by uploading your PAN card, address proof, cancelled cheque/IFSC bank details, and previous Form-16 before the 15th of your joining month so payroll and PF enrollment activate seamlessly on Day 1."
+    },
+    {
+      "id": "KB-109",
+      "title": "Employee Onboarding: Benefits, Leave Policy & Compliance",
+      "tags": ["onboarding", "benefits", "insurance", "leave", "pto", "policy", "compliance", "training"],
+      "content": "Full-time employees receive ₹5L family medical cover from Day 1, 24 annual privilege leaves, and hybrid work flexibility. Mandatory 20-minute Security & Code-of-Conduct modules are due within the first 7 days."
+    }
+  ],
+  "personas": [
+    {
+      "id": "happy-champion",
+      "label": "Happy Expansion Account",
+      "badge": "Happy",
+      "account": {
+        "accountId": "ACC-1048",
+        "companyName": "FinEdge Analytics Pvt Ltd",
+        "contactName": "Priya Nair (VP Operations)",
+        "plan": "Enterprise Annual",
+        "arrInr": 1850000,
+        "seatsActive": 142,
+        "seatsPurchased": 150,
+        "monthlyUsagePct": 94,
+        "openTickets": 0,
+        "renewalDate": "2027-06-15",
+        "daysToRenewal": 201,
+        "npsScore": 9
+      },
+      "suggestedMessage": "We're rolling AgentHub out to two more regional teams next week — how do we add 40 more seats and enable Mumbai data residency?"
+    },
+    {
+      "id": "frustrated-ops",
+      "label": "Frustrated Support Escalation",
+      "badge": "Frustrated",
+      "account": {
+        "accountId": "ACC-2091",
+        "companyName": "SwiftLogix Freight Ltd",
+        "contactName": "Karan Malhotra (Head of IT)",
+        "plan": "Growth Annual",
+        "arrInr": 720000,
+        "seatsActive": 38,
+        "seatsPurchased": 60,
+        "monthlyUsagePct": 61,
+        "openTickets": 3,
+        "renewalDate": "2027-01-20",
+        "daysToRenewal": 55,
+        "npsScore": 5
+      },
+      "suggestedMessage": "Our nightly ERP sync has been failing with 429 rate-limit errors for three days straight and nobody has replied to our second ticket. This is blocking our finance close!"
+    },
+    {
+      "id": "at-risk-enterprise",
+      "label": "At-Risk High-Value Renewal",
+      "badge": "At-Risk High-Value",
+      "account": {
+        "accountId": "ACC-3310",
+        "companyName": "Apex Retail Conglomerate",
+        "contactName": "Siddharth Rao (CIO)",
+        "plan": "Enterprise Strategic",
+        "arrInr": 4200000,
+        "seatsActive": 85,
+        "seatsPurchased": 250,
+        "monthlyUsagePct": 34,
+        "openTickets": 4,
+        "renewalDate": "2026-12-28",
+        "daysToRenewal": 32,
+        "npsScore": 3
+      },
+      "suggestedMessage": "Our renewal is next month and honestly our teams are barely using the platform because SSO broke after our Okta migration. We are evaluating alternatives unless this is resolved immediately."
+    },
+    {
+      "id": "employee-onboarding",
+      "label": "New Hire Employee Onboarding",
+      "badge": "Onboarding",
+      "account": {
+        "accountId": "EMP-2026-084",
+        "companyName": "People Ops · Engineering",
+        "contactName": "Aarav Verma (New Hire · Dec 1)",
+        "plan": "Full-Time Onboarding",
+        "arrInr": 0,
+        "seatsActive": 1,
+        "seatsPurchased": 1,
+        "monthlyUsagePct": 75,
+        "openTickets": 0,
+        "renewalDate": "2026-12-01",
+        "daysToRenewal": 4,
+        "npsScore": 9
+      },
+      "suggestedMessage": "Hi! I'm joining on Dec 1 — what KYC/payroll documents do I need to upload, and how do I set up my laptop and Okta SSO?"
+    }
+  ]
+}

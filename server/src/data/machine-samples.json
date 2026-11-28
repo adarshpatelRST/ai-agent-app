@@ -1,0 +1,159 @@
+{
+  "machines": [
+    {
+      "machineId": "CNC-BLR-01",
+      "name": "5-Axis CNC Machining Center #1",
+      "plant": "Bengaluru Plant A",
+      "installDate": "2021-03-15",
+      "runtimeHours": 18420,
+      "ratedLifeHours": 25000,
+      "replacementCostInr": 4200000,
+      "estimatedRepairCostInr": 285000,
+      "lastServiceDate": "2026-09-20",
+      "serviceHistory": [
+        { "date": "2026-09-20", "action": "Spindle lubrication & coolant flush", "costInr": 42000 },
+        { "date": "2026-05-11", "action": "Axis servo calibration", "costInr": 65000 }
+      ],
+      "failureLogs": [
+        { "date": "2026-11-14", "code": "VIB-204", "severity": "High", "description": "Spindle radial vibration exceeded 6.5 mm/s threshold" }
+      ],
+      "sensorSeries": [
+        { "date": "Nov 01", "vibrationMmS": 2.9, "temperatureC": 58 },
+        { "date": "Nov 05", "vibrationMmS": 3.2, "temperatureC": 60 },
+        { "date": "Nov 09", "vibrationMmS": 3.8, "temperatureC": 63 },
+        { "date": "Nov 13", "vibrationMmS": 4.9, "temperatureC": 69 },
+        { "date": "Nov 17", "vibrationMmS": 5.8, "temperatureC": 74 },
+        { "date": "Nov 21", "vibrationMmS": 6.9, "temperatureC": 79 },
+        { "date": "Nov 25", "vibrationMmS": 7.6, "temperatureC": 83 }
+      ]
+    },
+    {
+      "machineId": "PKG-MUM-02",
+      "name": "High-Speed Rotary Bottling Line",
+      "plant": "Mumbai Packaging Unit",
+      "installDate": "2023-06-10",
+      "runtimeHours": 7940,
+      "ratedLifeHours": 22000,
+      "replacementCostInr": 3100000,
+      "estimatedRepairCostInr": 95000,
+      "lastServiceDate": "2026-10-28",
+      "serviceHistory": [
+        { "date": "2026-10-28", "action": "Belt tensioning & optical sensor alignment", "costInr": 28000 }
+      ],
+      "failureLogs": [],
+      "sensorSeries": [
+        { "date": "Nov 01", "vibrationMmS": 1.6, "temperatureC": 44 },
+        { "date": "Nov 05", "vibrationMmS": 1.7, "temperatureC": 45 },
+        { "date": "Nov 09", "vibrationMmS": 1.6, "temperatureC": 44 },
+        { "date": "Nov 13", "vibrationMmS": 1.8, "temperatureC": 46 },
+        { "date": "Nov 17", "vibrationMmS": 1.7, "temperatureC": 45 },
+        { "date": "Nov 21", "vibrationMmS": 1.9, "temperatureC": 46 },
+        { "date": "Nov 25", "vibrationMmS": 1.8, "temperatureC": 45 }
+      ]
+    },
+    {
+      "machineId": "CMP-DEL-03",
+      "name": "Centrifugal Air Compressor 150HP",
+      "plant": "Delhi Utility Bay",
+      "installDate": "2018-01-22",
+      "runtimeHours": 26800,
+      "ratedLifeHours": 28000,
+      "replacementCostInr": 2600000,
+      "estimatedRepairCostInr": 1480000,
+      "lastServiceDate": "2026-07-12",
+      "serviceHistory": [
+        { "date": "2026-07-12", "action": "Impeller stage-2 overhaul", "costInr": 320000 },
+        { "date": "2026-02-05", "action": "Bearing housing replacement", "costInr": 210000 }
+      ],
+      "failureLogs": [
+        { "date": "2026-10-30", "code": "TMP-401", "severity": "High", "description": "Discharge temperature spike >92°C under 80% load" },
+        { "date": "2026-11-18", "code": "VIB-310", "severity": "High", "description": "Gearbox harmonic oscillation detected" }
+      ],
+      "sensorSeries": [
+        { "date": "Nov 01", "vibrationMmS": 5.4, "temperatureC": 78 },
+        { "date": "Nov 05", "vibrationMmS": 5.9, "temperatureC": 81 },
+        { "date": "Nov 09", "vibrationMmS": 6.4, "temperatureC": 84 },
+        { "date": "Nov 13", "vibrationMmS": 7.1, "temperatureC": 88 },
+        { "date": "Nov 17", "vibrationMmS": 7.8, "temperatureC": 91 },
+        { "date": "Nov 21", "vibrationMmS": 8.4, "temperatureC": 94 },
+        { "date": "Nov 25", "vibrationMmS": 8.9, "temperatureC": 97 }
+      ]
+    },
+    {
+      "machineId": "HYD-PUN-04",
+      "name": "Hydraulic Forging Press 400T",
+      "plant": "Pune Forge Works",
+      "installDate": "2022-08-04",
+      "runtimeHours": 11200,
+      "ratedLifeHours": 24000,
+      "replacementCostInr": 5400000,
+      "estimatedRepairCostInr": 220000,
+      "lastServiceDate": "2026-10-05",
+      "serviceHistory": [
+        { "date": "2026-10-05", "action": "Hydraulic oil filtration & pressure valve check", "costInr": 54000 }
+      ],
+      "failureLogs": [
+        { "date": "2026-11-19", "code": "PRS-112", "severity": "Medium", "description": "Minor pressure ripple during peak stroke" }
+      ],
+      "sensorSeries": [
+        { "date": "Nov 01", "vibrationMmS": 2.4, "temperatureC": 52 },
+        { "date": "Nov 05", "vibrationMmS": 2.5, "temperatureC": 53 },
+        { "date": "Nov 09", "vibrationMmS": 2.8, "temperatureC": 55 },
+        { "date": "Nov 13", "vibrationMmS": 3.4, "temperatureC": 58 },
+        { "date": "Nov 17", "vibrationMmS": 3.9, "temperatureC": 61 },
+        { "date": "Nov 21", "vibrationMmS": 4.2, "temperatureC": 63 },
+        { "date": "Nov 25", "vibrationMmS": 4.4, "temperatureC": 64 }
+      ]
+    },
+    {
+      "machineId": "ROB-BLR-05",
+      "name": "6-Axis Robotic Palletizer Arm",
+      "plant": "Bengaluru Plant A",
+      "installDate": "2024-02-18",
+      "runtimeHours": 4950,
+      "ratedLifeHours": 30000,
+      "replacementCostInr": 3800000,
+      "estimatedRepairCostInr": 75000,
+      "lastServiceDate": "2026-11-02",
+      "serviceHistory": [
+        { "date": "2026-11-02", "action": "Joint torque calibration & firmware update", "costInr": 18000 }
+      ],
+      "failureLogs": [],
+      "sensorSeries": [
+        { "date": "Nov 01", "vibrationMmS": 1.1, "temperatureC": 40 },
+        { "date": "Nov 05", "vibrationMmS": 1.2, "temperatureC": 41 },
+        { "date": "Nov 09", "vibrationMmS": 1.1, "temperatureC": 40 },
+        { "date": "Nov 13", "vibrationMmS": 1.2, "temperatureC": 41 },
+        { "date": "Nov 17", "vibrationMmS": 1.3, "temperatureC": 42 },
+        { "date": "Nov 21", "vibrationMmS": 1.2, "temperatureC": 41 },
+        { "date": "Nov 25", "vibrationMmS": 1.2, "temperatureC": 41 }
+      ]
+    },
+    {
+      "machineId": "CHL-HYD-06",
+      "name": "Industrial Process Chiller 90TR",
+      "plant": "Hyderabad Pharma Hub",
+      "installDate": "2020-11-11",
+      "runtimeHours": 19600,
+      "ratedLifeHours": 25000,
+      "replacementCostInr": 2950000,
+      "estimatedRepairCostInr": 340000,
+      "lastServiceDate": "2026-08-19",
+      "serviceHistory": [
+        { "date": "2026-08-19", "action": "Condenser descaling & refrigerant top-up", "costInr": 62000 }
+      ],
+      "failureLogs": [
+        { "date": "2026-11-11", "code": "THM-209", "severity": "Medium", "description": "Evaporator delta-T drift of +3.4°C" }
+      ],
+      "sensorSeries": [
+        { "date": "Nov 01", "vibrationMmS": 2.7, "temperatureC": 55 },
+        { "date": "Nov 05", "vibrationMmS": 2.9, "temperatureC": 57 },
+        { "date": "Nov 09", "vibrationMmS": 3.3, "temperatureC": 60 },
+        { "date": "Nov 13", "vibrationMmS": 3.7, "temperatureC": 63 },
+        { "date": "Nov 17", "vibrationMmS": 4.1, "temperatureC": 66 },
+        { "date": "Nov 21", "vibrationMmS": 4.6, "temperatureC": 69 },
+        { "date": "Nov 25", "vibrationMmS": 4.8, "temperatureC": 71 }
+      ]
+    }
+  ]
+}
